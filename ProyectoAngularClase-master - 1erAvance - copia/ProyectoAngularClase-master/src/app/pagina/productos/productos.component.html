@@ -1,0 +1,102 @@
+<!--<div *ngFor="let producto of productos; let i = index">
+  <p>{{ i + 1 }}. Nombre: {{producto.nombre}}</p>
+  <p>Precio: {{producto.precio}}</p>
+</div>
+
+<div *ngIf="usuario.isLoggedIn">
+  <p>Bienvenido {{ usuario.nombre }}</p>
+</div>
+<div *ngIf="!usuario.isLoggedIn">
+  <p>Por Favor, Inicie sesion</p>
+</div>
+
+<div [ngClass]="{'activo': usuario.activo, 'inactivo': !usuario.activo}">
+  {{usuario.nombre}}
+</div>
+
+<div class="card-container">
+  <div class="card" *ngFor="let auto of autos; let i = index">
+    <img src= {{auto.img}} class="card-img-top" alt="...">
+    <div class="card-body">
+      <h5 class="card-title">{{auto.nombre}}</h5>
+      <p class="card-text">Precio: {{auto.precio}} </p> 
+      <a href="#" class="btn btn-primary">Comprar</a>
+    </div>
+  </div>
+
+ 
+ </div>-->
+
+<section class="info-section">
+  <div class="container section-title">
+    <h3 class="info-title">Filtros<i class="fa-solid"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-160q-17 0-28.5-11.5T400-200v-240L168-736q-15-20-4.5-42t36.5-22h560q26 0 36.5 22t-4.5 42L560-440v240q0 17-11.5 28.5T520-160h-80Zm40-308 198-252H282l198 252Zm0 0Z"/></svg></i></h3>
+  </div>
+
+  <div class="filtros">
+    <div class="row mb-3">
+      <div class="col-md-3">
+        <label>Categoria:</label>
+        <select class="form-select" [(ngModel)]="selectedCategory" name="categoria">
+          <option value="">Todas</option>
+          <option *ngFor="let categoria of categories" [value]="categoria">{{categoria}}</option>
+        </select>
+      </div>
+
+
+      <div class="col-md-2">
+        <label>Precio min:</label>
+        <input type="number" class="form-control" [(ngModel)]="minprecio" name="minprecio">
+      </div>
+
+      <div class="col-md-2">
+        <label>Precio max:</label>
+        <input type="number" class="form-control" [(ngModel)]="maxprecio" name="maxprecio">
+      </div>
+
+      <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-outline-warning w-100" (click)="resetFilters()">
+          <div class="button-top">Limpiar filtros</div>
+        </button>
+      </div>
+
+
+    </div>
+  </div>
+
+  <div class="card-container">
+    <ng-container *ngIf="filteredProducts && filteredProducts.length">
+      <ng-container *ngFor="let producto of filteredProducts">
+        <div *ngIf="producto.disponibilidad" class="card">
+          <div class="card-container">
+            <ng-container *ngIf="Productos && Productos.length">
+              <ng-container *ngFor="let producto of Productos">
+                <div *ngIf="producto.disponibilidad" class="card library-card">
+                  <img [src]="producto.imagen" alt="{{producto.nombre}}" class="producto-image">
+                  <div class="card-body">
+                    <h4 class="card-title">{{producto.nombre}}</h4>
+                    <p class="card-description">{{producto.descripcion}}</p>
+                    <p class="card-description">{{producto.categoria}}</p>
+                    <div class="btn-div">
+                      <button type="button" class="btn card-btn" (click)="agregar(producto)">
+                        <span class="btn-text-one">Comprar</span>
+                        <span class="btn-text-two">${{producto.precio}}</span>
+                      </button>
+                      <button type="button" class="btn card-btn fav-btn" (click)="agregarFav(producto)">
+                        <span class="btn-text-one">Agregar Fav</span>
+                        <span class="btn-text-two"><i class="fa-solid fa-heart-circle-plus"></i></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </div>
+
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <div *ngIf="filteredProducts.length === 0" class="text-muted">
+      No se encontraron productos que coincidan con los filtros
+    </div>
+  </div>

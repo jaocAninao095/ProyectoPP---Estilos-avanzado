@@ -1,0 +1,167 @@
+/* Estilo general */
+body {
+  background-color: #f4f1e8;
+  color: #2c3e50;
+  font-family: 'Georgia', serif;
+}
+
+/* Título de sección */
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #8e6e53;
+  margin: 40px 0 20px 0;
+}
+
+/* Contenedor de tarjetas */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding-top: 0px;
+  padding-left: 40px;
+  padding-right: 40px;
+  padding-bottom: 60px;
+}
+
+/* Tarjeta de producto */
+.library-card {
+  width: 18rem;
+  background-color: #fffef5;
+  border: 1px solid #c5b798;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(60, 60, 60, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease-in-out;
+  position: relative;
+}
+
+.library-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 15px rgba(60, 60, 60, 0.2);
+}
+
+/* Imagen */
+.library-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+/* Contenido de la tarjeta */
+.card-body {
+  padding: 15px;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #3e2f1c;
+}
+
+.card-description {
+  font-size: 0.95rem;
+  color: #5e4c3a;
+  margin-bottom: 20px;
+}
+
+/* Botones */
+.btn-div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Botón principal */
+.card-btn {
+  width: 120px;
+  height: 45px;
+  background: linear-gradient(to top, #a38c4a, #cfc278, #f4e68d);
+  color: #2c2c2c;
+  border-radius: 50px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+}
+
+.card-btn span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: top 0.5s;
+}
+
+.btn-text-one {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.btn-text-two {
+  position: absolute;
+  width: 100%;
+  top: 150%;
+  left: 0;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.card-btn:hover .btn-text-one {
+  top: -100%;
+}
+
+.card-btn:hover .btn-text-two {
+  top: 50%;
+}
+
+/* Favorito con diferente color */
+.fav-btn {
+  background: linear-gradient(to top, #912e2e, #d34a4a, #f19c9c);
+  color: #fff;
+}
+
+.fav-btn:hover {
+  box-shadow: 0 4px 12px rgba(200, 50, 50, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+.info-section {
+  background-color: #fffef5;
+  padding: 60px 20px;
+  border-top: 1px solid #d5c6a3;
+  font-family: 'Georgia', serif;
+}
+
+.info-title {
+  text-align: center;
+  text-decoration: underline;
+  font-size: 2rem;
+  color: #000000;
+  margin-bottom: 30px;
+}
+
+.info-text {
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+  color: #5e4c3a;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: justify;
+}

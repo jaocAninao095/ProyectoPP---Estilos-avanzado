@@ -1,0 +1,32 @@
+<h1> Favoritos </h1>
+
+<div *ngIf = "productosEnFavorito.length === 0">
+
+    <p> No hay productos Favoritos </p>
+
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Precio</th>
+            <th>acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor = "let item of productosEnFavorito; let i = index">
+            <td><img [src] = "item.producto.imagen" alt="{{item.producto.nombre}}" style="width: 50px; height: 50px;"></td>
+            <td>{{item.producto.nombre}}</td>
+            <td>{{item.producto.descripcion}}</td>
+            <td>{{item.producto.precio}}</td>
+            <td>
+
+                <button (click)="eliminarProducto(item.producto.id)"><i class="fa-solid fa-heart-crack"></i></button>
+                <button (click)="agregarCarrito(item.producto)"><i class="fa-solid fa-cart-shopping"></i></button>
+            </td>
+        </tr>
+    </tbody>
+</table>

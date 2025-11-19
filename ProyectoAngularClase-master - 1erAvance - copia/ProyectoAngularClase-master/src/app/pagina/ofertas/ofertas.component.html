@@ -1,0 +1,31 @@
+<section class="info-section">
+  <div class="container">
+    <h2 class="info-title">Ofertas y Promociones <i class="fa-solid fa-tag"></i></h2>
+  </div>
+</section>
+
+
+<div class="card-container">
+  <ng-container *ngIf="Productos && Productos.length">
+    <ng-container *ngFor="let producto of Productos">
+      <div *ngIf="producto.disponibilidad" class="card library-card">
+        <img [src]="producto.imagen" alt="{{producto.nombre}}" class="producto-image">
+        <div class="card-body">
+          <h4 class="card-title">{{producto.nombre}}</h4>
+          <p class="card-description">{{producto.descripcion}}</p>
+          <p class="card-description"><del>${{producto.precioAnterior}}</del></p> <p class="card-description">${{producto.precio}}</p> 
+          <div class="btn-div">
+            <button type="button" class="btn card-btn" (click)="agregar(producto)">
+              <span class="btn-text-one">Comprar</span>
+              <span class="btn-text-two">${{producto.precio}}</span>
+            </button>
+            <button type="button" class="btn card-btn fav-btn" (click)="agregarFav(producto)">
+              <span class="btn-text-one">Agregar Fav</span>
+              <span class="btn-text-two"><i class="fa-solid fa-heart-circle-plus"></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>

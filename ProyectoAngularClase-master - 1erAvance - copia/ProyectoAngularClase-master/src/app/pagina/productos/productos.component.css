@@ -1,0 +1,209 @@
+/* Estilo general */
+body {
+  background-color: #f4f1e8;
+  color: #2c3e50;
+  font-family: 'Georgia', serif;
+}
+
+/* Título de sección */
+.section-title {
+  text-align: left;
+  font-size: 2rem;
+  color: #8e6e53;
+  margin: 40px 0 20px 0;
+}
+
+/* Contenedor de tarjetas */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 20px 40px;
+}
+
+/* Tarjeta de producto */
+.library-card {
+  width: 18rem;
+  background-color: #fffef5;
+  border: 1px solid #c5b798;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(60, 60, 60, 0.1);
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  position: relative;
+}
+
+.library-card:hover {
+  transform: scale(1.05) rotateZ(1deg) rotateX(2deg);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05), 0 12px 24px rgba(60, 60, 60, 0.25);
+}
+
+/* Efecto de brillo al pasar el mouse */
+.library-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: left 0.5s;
+  pointer-events: none;
+}
+
+.library-card:hover::before {
+  left: 125%;
+}
+
+/* Imagen */
+.library-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.library-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Contenido de la tarjeta */
+.card-body {
+  padding: 15px;
+  transition: transform 0.3s ease;
+}
+
+.library-card:hover .card-body {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #3e2f1c;
+}
+
+.card-description {
+  font-size: 0.95rem;
+  color: #5e4c3a;
+  margin-bottom: 20px;
+}
+
+/* Botones */
+.btn-div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Botón principal */
+.card-btn {
+  width: 120px;
+  height: 45px;
+  background: linear-gradient(to top, #a38c4a, #cfc278, #f4e68d);
+  color: #2c2c2c;
+  border-radius: 50px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+}
+
+.card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.card-btn span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: top 0.5s;
+}
+
+.btn-text-one {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.btn-text-two {
+  position: absolute;
+  width: 100%;
+  top: 150%;
+  left: 0;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.card-btn:hover .btn-text-one {
+  top: -100%;
+}
+
+.card-btn:hover .btn-text-two {
+  top: 50%;
+}
+
+/* Favorito con diferente color */
+.fav-btn {
+  background: linear-gradient(to top, #912e2e, #d34a4a, #f19c9c);
+  color: #fff;
+}
+
+.fav-btn:hover {
+  box-shadow: 0 6px 14px rgba(200, 50, 50, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Info extra */
+.info-section {
+  background-color: #fffef5;
+  padding: 20px;
+  border-top: 1px solid #d5c6a3;
+  font-family: 'Georgia', serif;
+}
+
+.info-title {
+  text-align: start;
+  text-decoration: underline;
+  font-size: 2rem;
+  color: #000000;
+  padding-left: 30px;
+}
+
+.info-text {
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+  color: #5e4c3a;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.filtros {
+  padding-left: 40px;
+}
